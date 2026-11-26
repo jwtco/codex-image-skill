@@ -4,7 +4,7 @@ Ask Claude Code for an image and it makes one through Codex, on your own ChatGPT
 
 ## You need
 
-- Claude Code on macOS or Linux. Claude Cowork isn't supported: its workspace resets every session, so Codex would need reinstalling and a fresh sign-in each time.
+- Claude Code on macOS, Linux or Windows (Windows untested). Claude Cowork isn't supported: its workspace resets every session, so Codex would need reinstalling and a fresh sign-in each time.
 - A paid ChatGPT plan (Plus or above). Images count against that plan's image allowance.
 
 ## Install, once
@@ -20,7 +20,7 @@ Then turn on updates: type `/plugin`, open **Marketplaces**, pick **codex-image*
 
 ## Use
 
-Ask in plain words: "make a 4:5 Instagram image of ...", "edit this photo so ...", "use these two product shots to make ...". The first time, Claude installs Codex and asks you to type `! codex login` to sign in with ChatGPT.
+Ask in plain words: "make a 4:5 Instagram image of ...", "edit this photo so ...", "use these two product shots to make ...". The first time, Claude installs Codex and opens the ChatGPT sign-in page in your browser.
 
 ## How it works
 

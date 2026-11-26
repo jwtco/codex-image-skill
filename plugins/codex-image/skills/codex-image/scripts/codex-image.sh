@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # codex-image: make, edit and compose images through the Codex CLI on the
-# user's own ChatGPT plan. No API key, no server. macOS and Linux.
+# user's own ChatGPT plan. No API key, no server. macOS, Linux, and Windows
+# through the Git Bash that Claude Code uses there.
 set -uo pipefail
 
 MIN_VERSION="0.160.0" # first release whose image tool takes transparent_background
 CODEX_HOME_DIR="${CODEX_HOME:-$HOME/.codex}"
-INSTALL_URL="https://chatgpt.com/codex/install.sh"
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) ON_WINDOWS=1 ;; *) ON_WINDOWS=0 ;; esac
+if [ "$ON_WINDOWS" = 1 ]; then INSTALL_URL="https://chatgpt.com/codex/install.ps1"; else INSTALL_URL="https://chatgpt.com/codex/install.sh"; fi
 
 usage() {
   cat <<'EOF'
@@ -32,7 +34,10 @@ die() { echo "error: $2" >&2; exit "$1"; }
 find_codex() {
   local c
   c="$(command -v codex 2>/dev/null)" && { echo "$c"; return 0; }
-  for c in "$HOME/.local/bin/codex" "$HOME/.codex/bin/codex" /opt/homebrew/bin/codex /usr/local/bin/codex; do
+  # The official installer's own locations first, so a fresh install works
+  # before the shell's PATH picks it up.
+  for c in "$CODEX_HOME_DIR/packages/standalone/current/bin/codex.exe" "$CODEX_HOME_DIR/packages/standalone/current/bin/codex" \
+           "$HOME/.local/bin/codex" /opt/homebrew/bin/codex /usr/local/bin/codex; do
     [ -x "$c" ] && { echo "$c"; return 0; }
   done
   return 1
@@ -57,7 +62,12 @@ cmd_setup() {
 
   if ! codex="$(find_codex)"; then
     echo "Codex is not installed. Installing it with the official installer ($INSTALL_URL)..."
-    curl -fsSL "$INSTALL_URL" | CODEX_NON_INTERACTIVE=1 sh || die 1 "the Codex installer failed. Install it by hand: curl -fsSL $INSTALL_URL | sh"
+    if [ "$ON_WINDOWS" = 1 ]; then
+      powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "\$env:CODEX_NON_INTERACTIVE=1; irm $INSTALL_URL | iex" </dev/null \
+        || die 1 "the Codex installer failed. In PowerShell run: irm $INSTALL_URL | iex"
+    else
+      curl -fsSL "$INSTALL_URL" | CODEX_NON_INTERACTIVE=1 sh || die 1 "the Codex installer failed. Install it by hand: curl -fsSL $INSTALL_URL | sh"
+    fi
     codex="$(find_codex)" || die 1 "Codex installed but is not on PATH. Open a new terminal and run setup again."
   fi
 
@@ -74,7 +84,7 @@ cmd_setup() {
   case "$status" in
     *"Logged in using ChatGPT"*) echo "ready: Codex $ver, signed in with ChatGPT" ;;
     *"API key"*) die 3 "Codex is signed in with an API key, which bills per image. Sign in with ChatGPT instead: codex logout, then codex login" ;;
-    *) die 3 "Codex is not signed in. Run: codex login (or codex login --device-auth with no browser), and sign in with your ChatGPT account" ;;
+    *) die 3 "Codex is not signed in. Run codex login (it opens the ChatGPT sign-in page in the browser) and sign in with your ChatGPT account" ;;
   esac
 }
 

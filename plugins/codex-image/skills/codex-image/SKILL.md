@@ -13,7 +13,7 @@ Makes images with Codex's built-in image tool, on the ChatGPT account the user s
 
 Run `scripts/codex-image.sh setup` before the first image. It installs Codex with OpenAI's official installer when missing, updates it when too old, and checks the sign-in; when all is in place it takes a few seconds.
 
-- Exit 3 means sign-in is needed. Ask the user to type `! codex login` in Claude Code and finish in the browser with their ChatGPT account (`! codex login --device-auth` on a machine with no browser), then run setup again. Image generation needs a paid ChatGPT plan (Plus or above).
+- Exit 3 means sign-in is needed. Run `codex login` in the background (`codex.exe` sits at `~/.codex/packages/standalone/current/bin/` when it is not on PATH yet): it opens the ChatGPT sign-in page in the user's browser. Tell the user to sign in there with their ChatGPT account, and show the link it printed in case no browser opened. When it finishes, run setup again. Image generation needs a paid ChatGPT plan (Plus or above).
 - Exit 1 means install or update failed: show the error, which names the command to run by hand.
 
 ## Making an image
