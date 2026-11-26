@@ -4,7 +4,7 @@ Ask Claude Code for an image and it makes one through Codex, on your own ChatGPT
 
 ## You need
 
-- Claude Code on macOS or Linux
+- Claude Code on macOS or Linux. Claude Cowork isn't supported: its workspace resets every session, so Codex would need reinstalling and a fresh sign-in each time.
 - A paid ChatGPT plan (Plus or above). Images count against that plan's image allowance.
 
 ## Install, once
