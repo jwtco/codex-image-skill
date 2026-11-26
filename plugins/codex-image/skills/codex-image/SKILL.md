@@ -7,7 +7,7 @@ argument-hint: "[what to make or change]"
 
 # Codex image
 
-Makes images with Codex's built-in image tool, on the ChatGPT account the user signs in with. Each image spends that plan's image allowance; nothing bills per image. Everything runs through `scripts/codex-image.sh` in this skill's folder; its `--help` lists every option.
+Makes images with Codex's built-in image tool, on the ChatGPT account the user signs in with. Each image spends that plan's image allowance; nothing bills per image. Everything runs through `scripts/codex-image.sh` in this skill's folder, started as `bash <path>/codex-image.sh ...` so it runs even where unzipping dropped its run permission; its `--help` lists every option.
 
 ## Setup, once per session
 
