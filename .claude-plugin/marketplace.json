@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "codex-image",
+  "owner": { "name": "Jia Wei Tan" },
+  "metadata": {
+    "description": "Image generation in Claude Code through Codex on your own ChatGPT plan.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "codex-image",
+      "description": "Make, edit and combine images through Codex on your ChatGPT plan. Sets Codex up itself; no API key, no server.",
+      "version": "1.0.0",
+      "source": "./plugins/codex-image",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "codex-image",
+  "version": "1.0.0",
+  "description": "Make, edit and combine images through Codex on your ChatGPT plan. Sets Codex up itself; no API key, no server.",
+  "author": { "name": "Jia Wei Tan" }
+}
